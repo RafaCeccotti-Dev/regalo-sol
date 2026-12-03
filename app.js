@@ -72,17 +72,20 @@
   // 3. NOTIFICACIONES SILENCIOSAS (ntfy + CallMeBot opcional)
   function notifySilent(text) {
     if (cfg.ntfyTopic) {
-      fetch(`https://ntfy.sh/${encodeURIComponent(cfg.ntfyTopic)}`, {
+      const url = `https://ntfy.sh/${encodeURIComponent(cfg.ntfyTopic)}?title=${encodeURIComponent(
+        `Para ${cfg.tuNombre}`
+      )}&priority=high`;
+      fetch(url, {
         method: "POST",
         body: text,
-        headers: { Title: `Para ${cfg.tuNombre}`, Priority: "high" },
+        keepalive: true,
       }).catch(() => {});
     }
     if (cfg.callmebotApiKey && cfg.whatsappNumber) {
       const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(
         cfg.whatsappNumber
       )}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(cfg.callmebotApiKey)}`;
-      fetch(url, { mode: "no-cors" }).catch(() => {});
+      fetch(url, { mode: "no-cors", keepalive: true }).catch(() => {});
     }
   }
 
@@ -90,7 +93,7 @@
   document.getElementById("her-name").textContent = cfg.nombreElla;
 
   let phraseIdx = 0;
-  let notifiedMiss = false;
+  let lastMissNotify = 0;
   const heartBtn = document.getElementById("heart-btn");
   const lovePhraseEl = document.getElementById("love-phrase");
   const floatingContainer = document.getElementById("floating-hearts");
@@ -126,8 +129,9 @@
       e.clientY || rect.top + rect.height / 2
     );
 
-    if (!notifiedMiss) {
-      notifiedMiss = true;
+    const now = Date.now();
+    if (now - lastMissNotify > 60000) {
+      lastMissNotify = now;
       notifySilent(
         `${cfg.nombreElla} acaba de entrar a la página y tocó el corazón porque te extraña`
       );
