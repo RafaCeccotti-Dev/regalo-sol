@@ -44,12 +44,12 @@ window.SOL_CONFIG = {
   fotos: [
     { src: "fotos/foto-1.jpeg", caption: "Mi foto favorita con vos" },
     { src: "fotos/video-1.mp4", type: "video", caption: "Este videito me saca una sonrisa siempre" },
-    { src: "fotos/foto-2.jpeg", caption: "Con vos estos días fue todo más lindo" },
-    { src: "fotos/foto-3.jpeg", caption: "Tu sonrisa que ilumina todo" },
-    { src: "fotos/video-2.mp4", type: "video", caption: "Mi after preferido siempre" },
     { src: "fotos/foto-4.jpeg", caption: "Nosotros" },
+    { src: "fotos/video-2.mp4", type: "video", caption: "Mi after preferido siempre" },
+    { src: "fotos/foto-2.jpeg", caption: "Con vos estos días fue todo más lindo" },
     { src: "fotos/foto-5.jpeg", caption: "Extrañándote un poquito más hoy" },
     { src: "fotos/video-3.mp4", type: "video", caption: "Ya falta poquito para volver a vernos" },
+    { src: "fotos/foto-3.jpeg", caption: "Tu sonrisa que ilumina todo" },
     { src: "fotos/foto-6.jpeg", caption: "Te espero gordita" },
   ],
 
