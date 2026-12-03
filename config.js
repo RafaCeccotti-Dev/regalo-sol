@@ -58,7 +58,7 @@ window.SOL_CONFIG = {
     {
       id: "cenita",
       numeral: "I",
-      titulo: "Cenita de a 2",
+      titulo: "Cena juntos",
       subtitulo: "Una noche especial, rica comida, mucha cervecita y nuestras charlas que solo nosotros entendemos.",
       etiqueta: "Plancito romántico",
     },
