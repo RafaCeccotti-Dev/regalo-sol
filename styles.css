@@ -1,0 +1,603 @@
+:root {
+  --bg: #0b0b0e;
+  --ink: #efe9df;
+  --muted: #8f8a93;
+  --gold: #c9a96e;
+  --gold-soft: #e6d3ad;
+  --line: rgba(201, 169, 110, 0.28);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Jost", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  background: radial-gradient(ellipse at 50% -10%, #1a1714 0%, var(--bg) 60%);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stars-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+#floating-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+  animation: rise 2.6s ease-out forwards;
+}
+
+.floating-heart svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift)), -120px) scale(1);
+  }
+}
+
+/* Música */
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 40;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(11, 11, 14, 0.5);
+  backdrop-filter: blur(8px);
+  color: var(--gold-soft);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease;
+}
+
+.music-btn.paused {
+  opacity: 0.4;
+}
+
+/* PORTADA */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.hero-content {
+  max-width: 420px;
+  animation: fadeIn 1.6s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.4rem;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.9rem, 11vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+.highlight {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.rule {
+  display: block;
+  width: 46px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.6rem auto;
+  opacity: 0.7;
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 2.4rem;
+}
+
+/* CONTENEDOR */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+.section {
+  text-align: center;
+}
+
+.section-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+
+.section-desc {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 1.8rem;
+}
+
+/* BOTONES */
+.btn-line,
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 0.95rem 2.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-line {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
+}
+
+.btn-line:hover {
+  background: rgba(201, 169, 110, 0.12);
+}
+
+.btn-quiet {
+  background: transparent;
+  border: 1px solid rgba(239, 233, 223, 0.14);
+  color: var(--muted);
+}
+
+.btn-quiet:hover {
+  color: var(--ink);
+  border-color: rgba(239, 233, 223, 0.3);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* CORAZÓN */
+.heart-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.6rem;
+}
+
+.heart-button {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s ease;
+}
+
+.heart-button:active {
+  transform: scale(0.94);
+}
+
+.heart-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.heart-svg {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.heart-path {
+  fill: transparent;
+  stroke: var(--gold);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  transition: fill 0.6s ease;
+}
+
+.heart-button.beat .heart-svg {
+  animation: beat 0.7s ease;
+}
+
+.heart-button.beat .heart-path {
+  fill: rgba(201, 169, 110, 0.35);
+}
+
+@keyframes beat {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.love-phrase {
+  margin-top: 1.6rem;
+  min-height: 3.6rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.32rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 340px;
+  transition: opacity 0.6s ease;
+}
+
+/* GALERÍA */
+.photo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  margin-top: 1.6rem;
+}
+
+.photo {
+  margin: 0;
+}
+
+.photo img,
+.photo video {
+  width: 100%;
+  display: block;
+  max-height: 460px;
+  object-fit: cover;
+  background: #111;
+  border: 1px solid var(--line);
+  padding: 6px;
+  background-clip: content-box;
+}
+
+.photo figcaption,
+.photo p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-top: 0.8rem;
+}
+
+/* SOBRE */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  margin-top: 1.6rem;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.6rem;
+  transition: border-color 0.4s ease;
+}
+
+.envelope:hover {
+  border-color: var(--gold);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  border-bottom: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, rgba(201, 169, 110, 0.07), transparent);
+  transform-origin: top center;
+  transition: transform 0.7s ease;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+  opacity: 0;
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--bg);
+  transition: opacity 0.4s ease;
+}
+
+.envelope.opened .envelope-seal {
+  opacity: 0;
+}
+
+.envelope-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold-soft);
+}
+
+.letter-paper {
+  width: 100%;
+  background: #f4efe6;
+  color: #2a2521;
+  padding: 2.2rem 1.7rem;
+  text-align: left;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  animation: unfold 0.8s ease both;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-greeting {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.letter-body p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #4a433d;
+  margin-bottom: 1rem;
+}
+
+.letter-closing {
+  font-size: 0.9rem;
+  margin-top: 1.4rem;
+  color: #4a433d;
+}
+
+.letter-sign {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: #8a6a3a;
+  margin-top: 0.3rem;
+}
+
+/* VALE */
+.voucher-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  text-align: left;
+}
+
+.voucher-card {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 1.3rem 1.4rem;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  transition: border-color 0.4s ease, background 0.4s ease;
+}
+
+.voucher-card:hover,
+.voucher-card.selected {
+  border-color: var(--gold);
+  background: rgba(201, 169, 110, 0.05);
+}
+
+.voucher-numeral {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--gold);
+  min-width: 1.6rem;
+}
+
+.voucher-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.voucher-badge {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.voucher-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.voucher-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.voucher-result {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  animation: fadeIn 0.9s ease both;
+}
+
+.voucher-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+}
+
+.voucher-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1rem 1rem 3.5rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Reveal suave al scrollear */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.1s ease, transform 1.1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
