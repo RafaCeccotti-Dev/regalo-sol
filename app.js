@@ -43,27 +43,47 @@
   const bgMusic = document.getElementById("bg-music");
   const musicToggle = document.getElementById("music-toggle");
   const enterBtn = document.getElementById("enter-btn");
+  let userPausedMusic = false;
+
+  function startMusic() {
+    if (!cfg.musicaSrc || userPausedMusic || !bgMusic.paused) return;
+    bgMusic
+      .play()
+      .then(() => {
+        musicToggle.classList.remove("hidden", "paused");
+        window.removeEventListener("pointerdown", startMusic, true);
+        window.removeEventListener("touchstart", startMusic, true);
+        window.removeEventListener("click", startMusic, true);
+        window.removeEventListener("keydown", startMusic, true);
+      })
+      .catch(() => {});
+  }
 
   if (cfg.musicaSrc) {
     bgMusic.src = cfg.musicaSrc;
     bgMusic.volume = 0.35;
+    musicToggle.classList.remove("hidden");
+    musicToggle.classList.add("paused");
+    startMusic();
+    window.addEventListener("pointerdown", startMusic, true);
+    window.addEventListener("touchstart", startMusic, true);
+    window.addEventListener("click", startMusic, true);
+    window.addEventListener("keydown", startMusic, true);
   }
 
   enterBtn.addEventListener("click", () => {
-    if (cfg.musicaSrc) {
-      bgMusic
-        .play()
-        .then(() => musicToggle.classList.remove("hidden", "paused"))
-        .catch(() => {});
-    }
+    startMusic();
     document.getElementById("abrazos").scrollIntoView({ behavior: "smooth" });
   });
 
-  musicToggle.addEventListener("click", () => {
+  musicToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (bgMusic.paused) {
+      userPausedMusic = false;
       bgMusic.play().catch(() => {});
       musicToggle.classList.remove("paused");
     } else {
+      userPausedMusic = true;
       bgMusic.pause();
       musicToggle.classList.add("paused");
     }
