@@ -135,6 +135,14 @@
   });
 
   // 5. GALERÍA
+  const scrollMomentsBtn = document.getElementById("scroll-moments-btn");
+  if (scrollMomentsBtn) {
+    scrollMomentsBtn.addEventListener("click", () => {
+      const target = document.getElementById("galeria") || document.getElementById("cartita");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
   if (Array.isArray(cfg.fotos) && cfg.fotos.length > 0) {
     const galeriaSection = document.getElementById("galeria");
     const grid = document.getElementById("photo-grid");
@@ -145,12 +153,31 @@
       fig.className = "photo";
       const isVideo = f.type === "video" || /\.(mp4|mov|webm|m4v)$/i.test(f.src);
       if (isVideo) {
-        fig.innerHTML = `<video src="${f.src}" controls playsinline preload="metadata"></video><figcaption>${f.caption || ""}</figcaption>`;
+        fig.innerHTML = `<video src="${f.src}" autoplay loop muted playsinline preload="auto"></video><figcaption>${f.caption || ""}</figcaption>`;
+        const vid = fig.querySelector("video");
+        vid.muted = true;
+        vid.defaultMuted = true;
+        vid.play().catch(() => {});
       } else {
         fig.innerHTML = `<img src="${f.src}" alt="${f.caption || ""}" loading="lazy" /><figcaption>${f.caption || ""}</figcaption>`;
       }
       grid.appendChild(fig);
     }
+
+    // Asegura reproducción automática en iOS/móvil al entrar en pantalla
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            v.muted = true;
+            v.play().catch(() => {});
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+    grid.querySelectorAll("video").forEach((v) => videoObserver.observe(v));
   }
 
   // 6. CARTA

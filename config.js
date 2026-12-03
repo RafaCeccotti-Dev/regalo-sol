@@ -20,12 +20,12 @@ window.SOL_CONFIG = {
   // Frases que van apareciendo cada vez que toca el corazón
   frasesAlTocar: [
     "Cada vez que tocás acá, te mando un abrazo enorme desde lejos.",
-    "Aunque estemos a distancia unos días, estás en cada pensamiento mío.",
-    "Ya falta poquito para volver a vernos y no soltarte.",
+    "Aunque estemos lejos unos días, estás siempre en mi cabeza.",
+    "Estoy contando los días para volver a verte.",
     "Si mirás el cielo esta noche, estamos viendo las mismas estrellas.",
-    "Gracias por hacerme tan feliz, Sol. Te extraño un montón.",
-    "Un besito virtual que pronto te cobro en persona.",
-    "Contando los días para abrazarte fuerte otra vez.",
+    "Gracias por hacerme feliz en tan poco tiempo. Te extraño mucho.",
+    "Un besito de los míos a la distancia que dentro de poquito me lo cobro en persona.",
+    "No veo la hora de volver a abrazarte mi linda.",
   ],
 
   // Carta que se abre dentro del sobre
@@ -36,21 +36,21 @@ window.SOL_CONFIG = {
       "Estos días sin vernos se sienten largos, pero también me hacen dar cuenta de lo lindo que es tenerte en mi vida y las ganas que tengo de compartir mil momentos más con vos.",
       "Ya falta muy poquito para que vuelvas. Mientras tanto, guardá este lugarcito en tu celu y abajo te dejé una sorpresa para cuando llegues.",
     ],
-    despedida: "Te extraño y te espero con todo mi corazón,",
+    despedida: "Te extraño y te espero mi gordita,",
     firma: "Rafa",
   },
 
   // Fotos y videos (carpeta /fotos). Si dejás la lista vacía [], la galería se oculta.
   fotos: [
-    { src: "fotos/foto-1.jpeg", caption: "Uno de mis momentos favoritos con vos" },
+    { src: "fotos/foto-1.jpeg", caption: "Mi foto favorita con vos" },
     { src: "fotos/video-1.mp4", type: "video", caption: "Este videito me saca una sonrisa siempre" },
-    { src: "fotos/foto-2.jpeg", caption: "Con vos todo es más lindo" },
+    { src: "fotos/foto-2.jpeg", caption: "Con vos estos días fue todo más lindo" },
     { src: "fotos/foto-3.jpeg", caption: "Tu sonrisa que ilumina todo" },
-    { src: "fotos/video-2.mp4", type: "video", caption: "Ganas de volver a vivir momentos así" },
+    { src: "fotos/video-2.mp4", type: "video", caption: "Mi after preferido siempre" },
     { src: "fotos/foto-4.jpeg", caption: "Nosotros" },
     { src: "fotos/foto-5.jpeg", caption: "Extrañándote un poquito más hoy" },
     { src: "fotos/video-3.mp4", type: "video", caption: "Ya falta poquito para volver a vernos" },
-    { src: "fotos/foto-6.jpeg", caption: "Te espero con todo mi amor" },
+    { src: "fotos/foto-6.jpeg", caption: "Te espero gordita" },
   ],
 
   // Las 3 opciones del vale final
@@ -59,21 +59,21 @@ window.SOL_CONFIG = {
       id: "cenita",
       numeral: "I",
       titulo: "Cenita de a 2",
-      subtitulo: "Una noche especial para nosotros, rica comida y mil charlas sin apuro.",
-      etiqueta: "Plan romántico",
+      subtitulo: "Una noche especial, rica comida, mucha cervecita y nuestras charlas que solo nosotros entendemos.",
+      etiqueta: "Plancito romántico",
     },
     {
       id: "depto",
       numeral: "II",
       titulo: "Comidita, helado, cervecita y serie en el depto",
-      subtitulo: "Plan casero perfecto: sillón, algo rico, birra bien fría y maratón juntos.",
+      subtitulo: "Plancito que amamos, comidita, sillón, cervecita bien fría y nuestra serie.",
       etiqueta: "Plan relax",
     },
     {
       id: "merienda",
       numeral: "III",
       titulo: "Merienda juntitos",
-      subtitulo: "Cafecito, cosas ricas y toda la tarde para ponernos al día.",
+      subtitulo: "Algo rico como nos gusta a nosotros y toda la tarde para disfrutar juntos.",
       etiqueta: "Plan dulce",
     },
   ],
