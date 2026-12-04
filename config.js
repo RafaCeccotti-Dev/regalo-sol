@@ -13,6 +13,7 @@ window.SOL_CONFIG = {
 
   // Poné el MP3 de "Tu jardín con enanitos" como musica.mp3 dentro de esta carpeta
   musicaSrc: "musica.mp3",
+  musicaInicioSegundos: 8,
 
   nombreElla: "Sol",
   tuNombre: "Rafa",

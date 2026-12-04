@@ -44,12 +44,26 @@
   const musicToggle = document.getElementById("music-toggle");
   const enterBtn = document.getElementById("enter-btn");
   let userPausedMusic = false;
+  let musicSeeked = false;
+  const startAt = Number(cfg.musicaInicioSegundos) || 0;
+
+  function applyStartOffset() {
+    if (musicSeeked || startAt <= 0) return;
+    if (bgMusic.readyState >= 1 && Number.isFinite(bgMusic.duration) && startAt < bgMusic.duration) {
+      try {
+        bgMusic.currentTime = startAt;
+        musicSeeked = true;
+      } catch (_) {}
+    }
+  }
 
   function startMusic() {
     if (!cfg.musicaSrc || userPausedMusic || !bgMusic.paused) return;
+    applyStartOffset();
     bgMusic
       .play()
       .then(() => {
+        applyStartOffset();
         musicToggle.classList.remove("hidden", "paused");
         window.removeEventListener("pointerdown", startMusic, true);
         window.removeEventListener("touchstart", startMusic, true);
@@ -61,7 +75,8 @@
 
   if (cfg.musicaSrc) {
     bgMusic.src = cfg.musicaSrc;
-    bgMusic.volume = 0.35;
+    bgMusic.volume = 0.55;
+    bgMusic.addEventListener("loadedmetadata", applyStartOffset, { once: true });
     musicToggle.classList.remove("hidden");
     musicToggle.classList.add("paused");
     startMusic();
