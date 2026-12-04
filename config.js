@@ -12,8 +12,8 @@ window.SOL_CONFIG = {
   callmebotApiKey: "",
 
   // Poné el MP3 de "Tu jardín con enanitos" como musica.mp3 dentro de esta carpeta
-  musicaSrc: "musica.mp3",
-  musicaInicioSegundos: 8,
+  musicaSrc: "musica.mp3?v=3",
+  musicaInicioSegundos: 0,
 
   nombreElla: "Sol",
   tuNombre: "Rafa",
